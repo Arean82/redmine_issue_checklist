@@ -1,7 +1,7 @@
 require File.expand_path('../../../../test/test_helper', __FILE__)
 
 #Engines::Testing.set_fixture_path
-ActiveRecord::Fixtures.create_fixtures(File.dirname(__FILE__) + '/fixtures/',
+ActiveRecord::FixtureSet.create_fixtures(File.dirname(__FILE__) + '/fixtures/',
                                        File.basename('issue_checklists', '.*'))
 class RedmineIssueChecklist::TestCase
   def self.prepare

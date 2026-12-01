@@ -15,3 +15,4 @@ class RedmineIssueChecklist::SettingsControllerTest < ActionController::TestCase
   end
 
 end
+

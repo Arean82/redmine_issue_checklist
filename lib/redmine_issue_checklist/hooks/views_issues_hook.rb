@@ -6,3 +6,4 @@ module RedmineIssueChecklist
     end
   end
 end
+

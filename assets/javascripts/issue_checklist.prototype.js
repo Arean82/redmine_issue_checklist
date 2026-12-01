@@ -106,3 +106,4 @@ function checklist_item_done(elem, url, id) {
     else
       checkbox.up().removeClassName('is-done-checklist-item');
 }
+

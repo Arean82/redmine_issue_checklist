@@ -13,3 +13,4 @@ class CreateIssueChecklists < ActiveRecord::Migration[4.2]
     drop_table :issue_checklists
   end
 end
+

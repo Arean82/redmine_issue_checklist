@@ -21,3 +21,4 @@ end
 unless IssuesController.included_modules.include? RedmineIssueChecklist::Patches::IssuesControllerPatch
   IssuesController.send :include, RedmineIssueChecklist::Patches::IssuesControllerPatch
 end
+
