@@ -8,7 +8,7 @@ if Redmine::VERSION::MAJOR < 6 && !defined?(ApplicationRecord)
 end
 
 Redmine::Plugin.register :redmine_issue_checklist do
-  name 'Redmine Issue Checklist Plugin (PRO Edition)'
+  name 'Redmine Issue Checklist Plugin'
   author 'Arean Narrayan'
   author_url 'https://github.com/Arean82'
   description 'Enterprise interactive issue checklist plugin with templates, categories, auto-tracker checklists, custom fields, issue query filters, change history audit trail, email notifications, sub-task assignees, and REST API.'

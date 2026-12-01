@@ -1,4 +1,4 @@
-# Redmine Issue Checklist Plugin (PRO Edition)
+# Redmine Issue Checklist Plugin
 
 [![Redmine 5.x / 6.x / 7.0+](https://img.shields.io/badge/Redmine-5.x%20%7C%206.x%20%7C%207.0%2B-blue.svg)](http://www.redmine.org)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
@@ -9,7 +9,7 @@ Developed and maintained by **Arean Narrayan** ([@Arean82](https://github.com/Ar
 
 ---
 
-## Features (PRO Edition)
+## Features
 
 - **Block Issue Closure If Checklist Incomplete (DoD Enforcer)**:
   - Configurable setting under **Administration > Plugins > Configure**.
