@@ -1,4 +1,5 @@
 class ChecklistTemplatesController < ApplicationController
+  accept_api_auth :index
   layout :determine_layout
   menu_item :checklist_templates
 

@@ -1,4 +1,5 @@
 class ChecklistTemplateCategoriesController < ApplicationController
+  accept_api_auth :index, :create, :update, :destroy
   layout 'admin'
   menu_item :checklist_templates
 
@@ -7,6 +8,11 @@ class ChecklistTemplateCategoriesController < ApplicationController
 
   def index
     @categories = ChecklistTemplateCategory.order(:position)
+
+    respond_to do |format|
+      format.html
+      format.json { render json: @categories.map { |category| category_json(category) } }
+    end
   end
 
   def new
@@ -17,9 +23,15 @@ class ChecklistTemplateCategoriesController < ApplicationController
     @category = ChecklistTemplateCategory.new(category_params)
     if @category.save
       flash[:notice] = l(:notice_successful_create)
-      redirect_to checklist_template_categories_path
+      respond_to do |format|
+        format.html { redirect_to checklist_template_categories_path }
+        format.json { render json: category_json(@category), status: :created }
+      end
     else
-      render :new
+      respond_to do |format|
+        format.html { render :new }
+        format.json { render json: { errors: @category.errors.full_messages }, status: :unprocessable_entity }
+      end
     end
   end
 
@@ -29,16 +41,33 @@ class ChecklistTemplateCategoriesController < ApplicationController
   def update
     if @category.update(category_params)
       flash[:notice] = l(:notice_successful_update)
-      redirect_to checklist_template_categories_path
+      respond_to do |format|
+        format.html { redirect_to checklist_template_categories_path }
+        format.json { render json: category_json(@category) }
+      end
     else
-      render :edit
+      respond_to do |format|
+        format.html { render :edit }
+        format.json { render json: { errors: @category.errors.full_messages }, status: :unprocessable_entity }
+      end
     end
   end
 
   def destroy
     @category.destroy
     flash[:notice] = l(:notice_successful_delete)
-    redirect_to checklist_template_categories_path
+    respond_to do |format|
+      format.html { redirect_to checklist_template_categories_path }
+      format.json { head :no_content }
+    end
+  end
+
+  def category_json(category)
+    {
+      id: category.id,
+      name: category.name,
+      position: category.position
+    }
   end
 
   private
