@@ -16,3 +16,109 @@ jobs:
           ruby-version: '3.3'
       - name: Check Ruby syntax
         run: find . -name "*.rb" -exec ruby -c {} +
+
+  test:
+    runs-on: ubuntu-latest
+    needs: syntax-check
+    strategy:
+      fail-fast: false
+      matrix:
+        redmine: ['6.0-stable']
+        ruby: ['3.3', '4.0']
+        db: ['sqlite3', 'postgresql', 'mysql2']
+    env:
+      RAILS_ENV: test
+      PLUGIN_NAME: redmine_issue_checklist
+    steps:
+      - name: Checkout plugin
+        uses: actions/checkout@v4
+        with:
+          path: plugin
+
+      - name: Checkout Redmine ${{ matrix.redmine }}
+        uses: actions/checkout@v4
+        with:
+          repository: redmine/redmine
+          ref: ${{ matrix.redmine }}
+          path: redmine
+
+      - name: Link plugin into Redmine
+        run: mv plugin redmine/plugins/${{ env.PLUGIN_NAME }}
+
+      - name: Set up Ruby ${{ matrix.ruby }}
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          working-directory: redmine
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          case "${{ matrix.db }}" in
+            sqlite3)
+              sudo apt-get install -y libsqlite3-dev
+              ;;
+            postgresql)
+              sudo apt-get install -y libpq-dev postgresql postgresql-contrib
+              sudo systemctl start postgresql
+              sudo -u postgres psql -c "CREATE USER redmine WITH PASSWORD 'redmine' SUPERUSER;"
+              sudo -u postgres psql -c "CREATE DATABASE redmine_test OWNER redmine;"
+              ;;
+            mysql2)
+              sudo apt-get install -y default-libmysqlclient-dev mysql-server
+              sudo systemctl start mysql
+              sudo mysql -e "CREATE DATABASE redmine_test CHARACTER SET utf8mb4;"
+              sudo mysql -e "CREATE USER 'redmine'@'localhost' IDENTIFIED BY 'redmine';"
+              sudo mysql -e "GRANT ALL PRIVILEGES ON redmine_test.* TO 'redmine'@'localhost';"
+              sudo mysql -e "FLUSH PRIVILEGES;"
+              ;;
+          esac
+
+      - name: Configure database.yml
+        working-directory: redmine
+        run: |
+          case "${{ matrix.db }}" in
+            sqlite3)
+              cat > config/database.yml <<'EOF'
+          test:
+            adapter: sqlite3
+            database: db/test.sqlite3
+          EOF
+              ;;
+            postgresql)
+              cat > config/database.yml <<'EOF'
+          test:
+            adapter: postgresql
+            database: redmine_test
+            host: 127.0.0.1
+            username: redmine
+            password: "redmine"
+            encoding: utf8
+          EOF
+              ;;
+            mysql2)
+              cat > config/database.yml <<'EOF'
+          test:
+            adapter: mysql2
+            database: redmine_test
+            host: 127.0.0.1
+            username: redmine
+            password: "redmine"
+            encoding: utf8mb4
+          EOF
+              ;;
+          esac
+
+      - name: Install gems
+        working-directory: redmine
+        run: bundle install --jobs 4 --retry 3 --without development
+
+      - name: Migrate database and plugin
+        working-directory: redmine
+        run: |
+          bundle exec rake db:migrate
+          bundle exec rake redmine:plugins:migrate
+
+      - name: Run plugin tests
+        working-directory: redmine
+        run: bundle exec rake redmine:plugins:test NAME=${{ env.PLUGIN_NAME }}
