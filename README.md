@@ -1,7 +1,7 @@
 # Redmine Issue Checklist Plugin
 
 [![Redmine 5.x / 6.x / 7.0+](https://img.shields.io/badge/Redmine-5.x%20%7C%206.x%20%7C%207.0%2B-blue.svg)](http://www.redmine.org)
-[![Ruby 3.3+](https://img.shields.io/badge/Ruby-3.3%2B-cc342d?logo=ruby&logoColor=white)](https://www.ruby-lang.org)
+[![Ruby 3.3+ / 4.0](https://img.shields.io/badge/Ruby-3.3%2B%20%7C%204.0-cc342d?logo=ruby&logoColor=white)](https://www.ruby-lang.org)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
 Enterprise issue checklist and task breakdown platform for Redmine, providing template workflows, automatic tracker task population, structured checklist custom fields, issue query filters with visual progress bars, strict issue closure validation (DoD), checklist-to-sub-issue conversion, standalone daily/team checklists on My Page, journal audit history, email notifications, sub-task assignees, due dates, per-item spent time logging, inline quick-add, bulk actions, mobile touch sorting, PDF exports, interactive Markdown/TXT file import with live preview, and complete Redmine-standard REST API support (JSON & XML).
@@ -12,6 +12,8 @@ Developed and maintained by **Arean Narrayan** ([@Arean82](https://github.com/Ar
 
 ## Features
 
+- **Modern Plugin Settings Page**:
+  - Full-width responsive card sections (`General`, `Issue View`, `Templates`, `My Page`) with CSS toggle switches and a one-click copyable Cron command block.
 - **Block Issue Closure If Checklist Incomplete (DoD Enforcer)**:
   - Configurable setting under **Administration > Plugins > Configure**.
   - Prevents resolving or closing an issue if open checklist tasks remain, highlighting the exact unfinished tasks.

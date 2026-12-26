@@ -17,8 +17,10 @@ class ChecklistTemplateTest < ActiveSupport::TestCase
   end
 
   def test_category_ordering
-    cat1 = ChecklistTemplateCategory.create!(name: 'Cat A', position: 2)
-    cat2 = ChecklistTemplateCategory.create!(name: 'Cat B', position: 1)
+    cat1 = ChecklistTemplateCategory.create!(name: 'Cat A')
+    cat2 = ChecklistTemplateCategory.create!(name: 'Cat B')
+    cat1.update!(position: 2)
+    cat2.update!(position: 1)
     cats = ChecklistTemplateCategory.order(:position)
     assert_equal cat2, cats.first
   end

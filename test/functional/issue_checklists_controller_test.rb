@@ -23,7 +23,7 @@ class IssueChecklistsControllerTest < ActionController::TestCase
   end
 
   def test_toggle_done
-    post :done, params: { checklist_item_id: @item.id }
+    post :done, params: { checklist_item_id: @item.id }, xhr: true
     assert_response :success
     assert_equal true, @item.reload.is_done
   end
@@ -35,11 +35,12 @@ class IssueChecklistsControllerTest < ActionController::TestCase
   end
 
   def test_batch_import
+    Setting.rest_api_enabled = '1'
     items = [
       { subject: 'Task A', is_section: '0', is_done: '0' },
       { subject: 'Section B', is_section: '1', is_done: '0' }
     ]
-    post :batch_import, params: { issue_id: @issue.id, mode: 'append', items: items }, format: :json
+    post :batch_import, params: { issue_id: @issue.id, mode: 'append', items: items, key: User.find(1).api_key }, format: :json
     assert_response :success
     assert_includes @issue.checklist.reload.map(&:subject), 'Task A'
     assert_includes @issue.checklist.map(&:subject), 'Section B'
@@ -66,11 +67,12 @@ class IssueChecklistsControllerTest < ActionController::TestCase
   def test_export_markdown
     get :export, params: { issue_id: @issue.id }
     assert_response :success
-    assert_equal 'text/markdown; charset=utf-8', @response.media_type
+    assert_equal 'text/markdown', @response.media_type
   end
 
   def test_api_index
-    get :index, params: { issue_id: @issue.id }, format: :json
+    Setting.rest_api_enabled = '1'
+    get :index, params: { issue_id: @issue.id, key: User.find(1).api_key }, format: :json
     assert_response :success
     json = JSON.parse(@response.body)
     assert json.is_a?(Array)

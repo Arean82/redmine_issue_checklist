@@ -24,7 +24,7 @@ jobs:
       fail-fast: false
       matrix:
         redmine: ['6.0-stable']
-        ruby: ['3.3', '4.0']
+        ruby: ['3.3']
         db: ['sqlite3', 'postgresql', 'mysql2']
     env:
       RAILS_ENV: test

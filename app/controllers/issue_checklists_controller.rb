@@ -361,7 +361,7 @@ class IssueChecklistsController < ApplicationController
       format.api  { render_api_ok }
       format.json { head :no_content }
       format.xml  { head :no_content }
-      format.html { redirect_back(fallback_location: root_path) }
+      format.html { redirect_back(fallback_location: home_path) }
     end
   end
 
@@ -517,7 +517,7 @@ class IssueChecklistsController < ApplicationController
         }
       end
       format.xml { render template: 'issue_checklists/show' }
-      format.html { redirect_back(fallback_location: root_path) }
+      format.html { redirect_back(fallback_location: home_path) }
     end
   end
 
@@ -530,7 +530,7 @@ class IssueChecklistsController < ApplicationController
         render js: "$('#checklist_item_#{@checklist_item.id}').fadeOut(300, function(){ $(this).remove(); updateChecklistProgress(); });"
       end
       format.json { head :no_content }
-      format.html { redirect_back(fallback_location: root_path) }
+      format.html { redirect_back(fallback_location: home_path) }
     end
   end
 
