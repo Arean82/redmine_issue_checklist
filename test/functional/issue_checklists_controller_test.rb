@@ -75,7 +75,7 @@ class IssueChecklistsControllerTest < ActionController::TestCase
     get :index, params: { issue_id: @issue.id, key: User.find(1).api_key }, format: :json
     assert_response :success
     json = JSON.parse(@response.body)
-    assert json.is_a?(Array)
-    assert_equal 1, json.size
+    assert json['checklists'].is_a?(Array)
+    assert_equal 1, json['checklists'].size
   end
 end

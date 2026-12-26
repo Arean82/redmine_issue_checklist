@@ -10,8 +10,8 @@ api.array :checklists do
       api.assigned_to(:id => checklist.assigned_to_id, :name => checklist.assigned_to.name) unless checklist.assigned_to.nil?
       api.due_date checklist.due_date
       api.converted_issue_id checklist.converted_issue_id
-      api.created_at checklist.created_at
-      api.updated_at checklist.updated_at
+      api.created_at checklist.created_at if checklist.respond_to?(:created_at)
+      api.updated_at checklist.updated_at if checklist.respond_to?(:updated_at)
     end
   end
 end

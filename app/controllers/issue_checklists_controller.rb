@@ -2,7 +2,7 @@ class IssueChecklistsController < ApplicationController
   before_action :find_checklist_item, only: [:show, :done, :delete, :update, :destroy, :log_time, :convert_to_issue, :my_done, :my_delete]
   before_action :find_issue, only: [:quick_add, :clone_from, :export, :batch_import, :bulk_toggle, :log_time, :convert_to_issue, :index, :create]
 
-  accept_api_auth :index, :show, :create, :update, :destroy, :done
+  accept_api_auth :index, :show, :create, :update, :destroy, :done, :batch_import
 
   def index
     (render_403; return false) unless User.current.allowed_to?(:view_checklists, @project)
