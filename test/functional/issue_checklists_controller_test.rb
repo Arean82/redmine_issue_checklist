@@ -76,6 +76,6 @@ class IssueChecklistsControllerTest < ActionController::TestCase
     assert_response :success
     json = JSON.parse(@response.body)
     assert json['checklists'].is_a?(Array)
-    assert_equal 1, json['checklists'].size
+    assert_equal @issue.checklist.count, json['checklists'].size
   end
 end
