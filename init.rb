@@ -12,7 +12,7 @@ Redmine::Plugin.register :redmine_issue_checklist do
   author 'Arean Narrayan'
   author_url 'https://github.com/Arean82'
   description 'Enterprise interactive issue checklist plugin with templates, categories, auto-tracker checklists, custom fields, issue query filters, change history audit trail, email notifications, sub-task assignees, and REST API.'
-  version '4.0.0'
+  version '4.0.1'
   url 'https://github.com/Arean82/redmine_issue_checklist'
   requires_redmine version_or_higher: '5.0.0'
 

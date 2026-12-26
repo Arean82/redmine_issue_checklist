@@ -1,116 +1,235 @@
 <% @settings = {} unless @settings.is_a? Hash %>
+<% content_for :header_tags do %>
+  <%= stylesheet_link_tag 'issue_checklist', plugin: 'redmine_issue_checklist' %>
+<% end %>
 
-<fieldset class="box tabular">
-  <legend><%= l(:label_checklist_settings_section_general) %></legend>
+<div class="checklist-settings-wrapper">
+  <!-- General Section -->
+  <section class="checklist-settings-card">
+    <div class="checklist-settings-card-header">
+      <h3><%= l(:label_checklist_settings_section_general) %></h3>
+    </div>
+    <div class="checklist-settings-card-body">
+      <div class="checklist-setting-row">
+        <div class="checklist-setting-info">
+          <label for="settings_sync_sub_issue_status" class="checklist-setting-label"><%= l(:label_checklist_sync_sub_issue_status) %></label>
+          <p class="checklist-setting-desc"><%= l(:text_checklist_sync_sub_issue_status_info) %></p>
+        </div>
+        <div class="checklist-setting-control">
+          <label class="checklist-switch">
+            <%= hidden_field_tag 'settings[sync_sub_issue_status]', 0 %>
+            <%= check_box_tag 'settings[sync_sub_issue_status]', 1, @settings[:sync_sub_issue_status] != '0' && @settings[:sync_sub_issue_status] != false, id: 'settings_sync_sub_issue_status' %>
+            <span class="checklist-switch-slider"></span>
+          </label>
+        </div>
+      </div>
 
-  <p>
-    <label><%= l(:label_checklist_sync_sub_issue_status) %></label>
-    <%= hidden_field_tag 'settings[sync_sub_issue_status]', 0 %>
-    <%= check_box_tag 'settings[sync_sub_issue_status]', 1, @settings[:sync_sub_issue_status] != '0' && @settings[:sync_sub_issue_status] != false %>
-    <em class="info"><%= l(:text_checklist_sync_sub_issue_status_info) %></em>
-  </p>
+      <div class="checklist-setting-row">
+        <div class="checklist-setting-info">
+          <label for="settings_block_issue_closure" class="checklist-setting-label"><%= l(:label_checklist_block_issue_closure) %></label>
+          <p class="checklist-setting-desc"><%= l(:text_checklist_block_issue_closure_info) %></p>
+        </div>
+        <div class="checklist-setting-control">
+          <label class="checklist-switch">
+            <%= hidden_field_tag 'settings[block_issue_closure]', 0 %>
+            <%= check_box_tag 'settings[block_issue_closure]', 1, @settings[:block_issue_closure] == '1' || @settings[:block_issue_closure] == true, id: 'settings_block_issue_closure' %>
+            <span class="checklist-switch-slider"></span>
+          </label>
+        </div>
+      </div>
 
-  <p>
-    <label><%= l(:label_checklist_block_issue_closure) %></label>
-    <%= hidden_field_tag 'settings[block_issue_closure]', 0 %>
-    <%= check_box_tag 'settings[block_issue_closure]', 1, @settings[:block_issue_closure] == '1' || @settings[:block_issue_closure] == true %>
-    <em class="info"><%= l(:text_checklist_block_issue_closure_info) %></em>
-  </p>
+      <div class="checklist-setting-row">
+        <div class="checklist-setting-info">
+          <label for="settings_save_log" class="checklist-setting-label"><%= l(:label_checklist_save_log) %></label>
+          <p class="checklist-setting-desc"><%= l(:text_checklist_save_log_info) %></p>
+        </div>
+        <div class="checklist-setting-control">
+          <label class="checklist-switch">
+            <%= hidden_field_tag 'settings[save_log]', 0 %>
+            <%= check_box_tag 'settings[save_log]', 1, @settings[:save_log] != '0' && @settings[:save_log] != false, id: 'settings_save_log' %>
+            <span class="checklist-switch-slider"></span>
+          </label>
+        </div>
+      </div>
 
-  <p>
-    <label><%= l(:label_checklist_save_log) %></label>
-    <%= hidden_field_tag 'settings[save_log]', 0 %>
-    <%= check_box_tag 'settings[save_log]', 1, @settings[:save_log] != '0' && @settings[:save_log] != false %>
-    <em class="info"><%= l(:text_checklist_save_log_info) %></em>
-  </p>
+      <% if Setting.issue_done_ratio == 'issue_field' %>
+        <div class="checklist-setting-row">
+          <div class="checklist-setting-info">
+            <label for="settings_issue_done_ratio" class="checklist-setting-label"><%= l(:label_checklist_done_ratio) %></label>
+            <p class="checklist-setting-desc"><%= l(:text_checklist_done_ratio_info) %></p>
+          </div>
+          <div class="checklist-setting-control">
+            <label class="checklist-switch">
+              <%= hidden_field_tag 'settings[issue_done_ratio]', 0 %>
+              <%= check_box_tag 'settings[issue_done_ratio]', 1, @settings[:issue_done_ratio] == '1' || @settings[:issue_done_ratio] == true, id: 'settings_issue_done_ratio' %>
+              <span class="checklist-switch-slider"></span>
+            </label>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </section>
 
-  <% if Setting.issue_done_ratio == 'issue_field' %>
-    <p>
-      <label><%= l(:label_checklist_done_ratio) %></label>
-      <%= hidden_field_tag 'settings[issue_done_ratio]', 0 %>
-      <%= check_box_tag 'settings[issue_done_ratio]', 1, @settings[:issue_done_ratio] == '1' || @settings[:issue_done_ratio] == true %>
-      <em class="info"><%= l(:text_checklist_done_ratio_info) %></em>
-    </p>
-  <% end %>
-</fieldset>
+  <!-- Issue View Section -->
+  <section class="checklist-settings-card">
+    <div class="checklist-settings-card-header">
+      <h3><%= l(:label_checklist_settings_section_issue_view) %></h3>
+    </div>
+    <div class="checklist-settings-card-body">
+      <div class="checklist-setting-row">
+        <div class="checklist-setting-info">
+          <label for="settings_enable_bulk_actions" class="checklist-setting-label"><%= l(:label_checklist_enable_bulk_actions) %></label>
+          <p class="checklist-setting-desc"><%= l(:text_checklist_enable_bulk_actions_info) %></p>
+        </div>
+        <div class="checklist-setting-control">
+          <label class="checklist-switch">
+            <%= hidden_field_tag 'settings[enable_bulk_actions]', 0 %>
+            <%= check_box_tag 'settings[enable_bulk_actions]', 1, @settings[:enable_bulk_actions] != '0' && @settings[:enable_bulk_actions] != false, id: 'settings_enable_bulk_actions' %>
+            <span class="checklist-switch-slider"></span>
+          </label>
+        </div>
+      </div>
 
-<fieldset class="box tabular">
-  <legend><%= l(:label_checklist_settings_section_issue_view) %></legend>
+      <div class="checklist-setting-row">
+        <div class="checklist-setting-info">
+          <label for="settings_format_checklist_in_pdf" class="checklist-setting-label"><%= l(:label_checklist_format_in_pdf) %></label>
+          <p class="checklist-setting-desc"><%= l(:text_checklist_format_in_pdf_info) %></p>
+        </div>
+        <div class="checklist-setting-control">
+          <label class="checklist-switch">
+            <%= hidden_field_tag 'settings[format_checklist_in_pdf]', 0 %>
+            <%= check_box_tag 'settings[format_checklist_in_pdf]', 1, @settings[:format_checklist_in_pdf] != '0' && @settings[:format_checklist_in_pdf] != false, id: 'settings_format_checklist_in_pdf' %>
+            <span class="checklist-switch-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <p>
-    <label><%= l(:label_checklist_enable_bulk_actions) %></label>
-    <%= hidden_field_tag 'settings[enable_bulk_actions]', 0 %>
-    <%= check_box_tag 'settings[enable_bulk_actions]', 1, @settings[:enable_bulk_actions] != '0' && @settings[:enable_bulk_actions] != false %>
-    <em class="info"><%= l(:text_checklist_enable_bulk_actions_info) %></em>
-  </p>
+  <!-- Templates Section -->
+  <section class="checklist-settings-card">
+    <div class="checklist-settings-card-header">
+      <h3><%= l(:label_checklist_settings_section_templates) %></h3>
+    </div>
+    <div class="checklist-settings-card-body">
+      <div class="checklist-setting-row">
+        <div class="checklist-setting-info">
+          <label for="settings_show_in_admin_menu" class="checklist-setting-label"><%= l(:label_checklist_show_in_admin_menu) %></label>
+          <p class="checklist-setting-desc"><%= l(:text_checklist_show_in_admin_menu_info) %></p>
+        </div>
+        <div class="checklist-setting-control">
+          <label class="checklist-switch">
+            <%= hidden_field_tag 'settings[show_in_admin_menu]', 0 %>
+            <%= check_box_tag 'settings[show_in_admin_menu]', 1, @settings[:show_in_admin_menu] != '0' && @settings[:show_in_admin_menu] != false, id: 'settings_show_in_admin_menu' %>
+            <span class="checklist-switch-slider"></span>
+          </label>
+        </div>
+      </div>
 
-  <p>
-    <label><%= l(:label_checklist_format_in_pdf) %></label>
-    <%= hidden_field_tag 'settings[format_checklist_in_pdf]', 0 %>
-    <%= check_box_tag 'settings[format_checklist_in_pdf]', 1, @settings[:format_checklist_in_pdf] != '0' && @settings[:format_checklist_in_pdf] != false %>
-    <em class="info"><%= l(:text_checklist_format_in_pdf_info) %></em>
-  </p>
-</fieldset>
+      <div class="checklist-setting-row">
+        <div class="checklist-setting-info">
+          <label for="settings_enable_template_category_filter" class="checklist-setting-label"><%= l(:label_checklist_enable_template_category_filter) %></label>
+          <p class="checklist-setting-desc"><%= l(:text_checklist_enable_template_category_filter_info) %></p>
+        </div>
+        <div class="checklist-setting-control">
+          <label class="checklist-switch">
+            <%= hidden_field_tag 'settings[enable_template_category_filter]', 0 %>
+            <%= check_box_tag 'settings[enable_template_category_filter]', 1, @settings[:enable_template_category_filter] != '0' && @settings[:enable_template_category_filter] != false, id: 'settings_enable_template_category_filter' %>
+            <span class="checklist-switch-slider"></span>
+          </label>
+        </div>
+      </div>
 
-<fieldset class="box tabular">
-  <legend><%= l(:label_checklist_settings_section_templates) %></legend>
+      <div class="checklist-setting-row">
+        <div class="checklist-setting-info">
+          <label for="settings_sub_issue_redirect_on_error" class="checklist-setting-label"><%= l(:label_checklist_sub_issue_redirect_on_error) %></label>
+          <p class="checklist-setting-desc"><%= l(:text_checklist_sub_issue_redirect_on_error_info) %></p>
+        </div>
+        <div class="checklist-setting-control">
+          <label class="checklist-switch">
+            <%= hidden_field_tag 'settings[sub_issue_redirect_on_error]', 0 %>
+            <%= check_box_tag 'settings[sub_issue_redirect_on_error]', 1, @settings[:sub_issue_redirect_on_error] != '0' && @settings[:sub_issue_redirect_on_error] != false, id: 'settings_sub_issue_redirect_on_error' %>
+            <span class="checklist-switch-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <p>
-    <label><%= l(:label_checklist_show_in_admin_menu) %></label>
-    <%= hidden_field_tag 'settings[show_in_admin_menu]', 0 %>
-    <%= check_box_tag 'settings[show_in_admin_menu]', 1, @settings[:show_in_admin_menu] != '0' && @settings[:show_in_admin_menu] != false %>
-    <em class="info"><%= l(:text_checklist_show_in_admin_menu_info) %></em>
-  </p>
+  <!-- My Page Section -->
+  <section class="checklist-settings-card">
+    <div class="checklist-settings-card-header">
+      <h3><%= l(:label_checklist_settings_section_my_page) %></h3>
+    </div>
+    <div class="checklist-settings-card-body">
+      <div class="checklist-setting-row">
+        <div class="checklist-setting-info">
+          <label for="settings_show_in_my_page" class="checklist-setting-label"><%= l(:label_checklist_show_in_my_page) %></label>
+          <p class="checklist-setting-desc"><%= l(:text_checklist_show_in_my_page_info) %></p>
+        </div>
+        <div class="checklist-setting-control">
+          <label class="checklist-switch">
+            <%= hidden_field_tag 'settings[show_in_my_page]', 0 %>
+            <%= check_box_tag 'settings[show_in_my_page]', 1, @settings[:show_in_my_page] != '0' && @settings[:show_in_my_page] != false, id: 'settings_show_in_my_page' %>
+            <span class="checklist-switch-slider"></span>
+          </label>
+        </div>
+      </div>
 
-  <p>
-    <label><%= l(:label_checklist_enable_template_category_filter) %></label>
-    <%= hidden_field_tag 'settings[enable_template_category_filter]', 0 %>
-    <%= check_box_tag 'settings[enable_template_category_filter]', 1, @settings[:enable_template_category_filter] != '0' && @settings[:enable_template_category_filter] != false %>
-    <em class="info"><%= l(:text_checklist_enable_template_category_filter_info) %></em>
-  </p>
+      <div class="checklist-setting-row">
+        <div class="checklist-setting-info">
+          <label for="settings_my_page_show_team_tabs" class="checklist-setting-label"><%= l(:label_checklist_my_page_show_team_tabs) %></label>
+          <p class="checklist-setting-desc"><%= l(:text_checklist_my_page_show_team_tabs_info) %></p>
+        </div>
+        <div class="checklist-setting-control">
+          <label class="checklist-switch">
+            <%= hidden_field_tag 'settings[my_page_show_team_tabs]', 0 %>
+            <%= check_box_tag 'settings[my_page_show_team_tabs]', 1, @settings[:my_page_show_team_tabs] != '0' && @settings[:my_page_show_team_tabs] != false, id: 'settings_my_page_show_team_tabs' %>
+            <span class="checklist-switch-slider"></span>
+          </label>
+        </div>
+      </div>
 
-  <p>
-    <label><%= l(:label_checklist_sub_issue_redirect_on_error) %></label>
-    <%= hidden_field_tag 'settings[sub_issue_redirect_on_error]', 0 %>
-    <%= check_box_tag 'settings[sub_issue_redirect_on_error]', 1, @settings[:sub_issue_redirect_on_error] != '0' && @settings[:sub_issue_redirect_on_error] != false %>
-    <em class="info"><%= l(:text_checklist_sub_issue_redirect_on_error_info) %></em>
-  </p>
-</fieldset>
+      <div class="checklist-setting-row checklist-setting-row-select">
+        <div class="checklist-setting-info">
+          <label for="settings_daily_routine_reset_mode" class="checklist-setting-label"><%= l(:label_checklist_daily_reset_mode) %></label>
+          <p class="checklist-setting-desc"><%= l(:text_checklist_daily_reset_mode_info) %></p>
+        </div>
+        <div class="checklist-setting-control">
+          <%= select_tag 'settings[daily_routine_reset_mode]',
+              options_for_select([
+                [l(:label_checklist_reset_mode_on_access), 'on_access'],
+                [l(:label_checklist_reset_mode_cron), 'cron']
+              ], @settings[:daily_routine_reset_mode] || 'on_access'),
+              id: 'settings_daily_routine_reset_mode',
+              class: 'checklist-settings-select' %>
+        </div>
+      </div>
 
-<fieldset class="box tabular">
-  <legend><%= l(:label_checklist_settings_section_my_page) %></legend>
+      <div class="checklist-cron-box">
+        <div class="checklist-cron-header">
+          <div>
+            <strong><%= l(:label_checklist_cron_command_title) %></strong>
+            <p class="checklist-cron-desc"><%= l(:text_checklist_cron_command_info) %></p>
+          </div>
+          <button type="button" class="checklist-copy-btn" onclick="copyChecklistCronCmd(this)">Copy</button>
+        </div>
+        <code id="checklist-cron-cmd" class="checklist-cron-code">0 0 * * * cd /data/redmine && bundle exec rake redmine:issue_checklist:reset_daily_routines RAILS_ENV=production</code>
+      </div>
+    </div>
+  </section>
+</div>
 
-  <p>
-    <label><%= l(:label_checklist_show_in_my_page) %></label>
-    <%= hidden_field_tag 'settings[show_in_my_page]', 0 %>
-    <%= check_box_tag 'settings[show_in_my_page]', 1, @settings[:show_in_my_page] != '0' && @settings[:show_in_my_page] != false %>
-    <em class="info"><%= l(:text_checklist_show_in_my_page_info) %></em>
-  </p>
-
-  <p>
-    <label><%= l(:label_checklist_my_page_show_team_tabs) %></label>
-    <%= hidden_field_tag 'settings[my_page_show_team_tabs]', 0 %>
-    <%= check_box_tag 'settings[my_page_show_team_tabs]', 1, @settings[:my_page_show_team_tabs] != '0' && @settings[:my_page_show_team_tabs] != false %>
-    <em class="info"><%= l(:text_checklist_my_page_show_team_tabs_info) %></em>
-  </p>
-
-  <p>
-    <label><%= l(:label_checklist_daily_reset_mode) %></label>
-    <%= select_tag 'settings[daily_routine_reset_mode]',
-        options_for_select([
-          [l(:label_checklist_reset_mode_on_access), 'on_access'],
-          [l(:label_checklist_reset_mode_cron), 'cron']
-        ], @settings[:daily_routine_reset_mode] || 'on_access') %>
-    <em class="info"><%= l(:text_checklist_daily_reset_mode_info) %></em>
-  </p>
-
-  <div style="background: #f8f9fa; border: 1px solid #dcdfe6; border-radius: 4px; padding: 10px 14px; margin: 10px 0 0 180px;">
-    <strong><%= l(:label_checklist_cron_command_title) %>:</strong>
-    <p style="margin: 4px 0 6px 0; font-size: 11px; color: #555;">
-      <%= l(:text_checklist_cron_command_info) %>
-    </p>
-    <code style="background: #eef1f6; padding: 4px 8px; border-radius: 3px; display: block; font-size: 12px; font-family: monospace;">
-      0 0 * * * cd /data/redmine && bundle exec rake redmine:issue_checklist:reset_daily_routines RAILS_ENV=production
-    </code>
-  </div>
-</fieldset>
+<script>
+  function copyChecklistCronCmd(btn) {
+    var codeEl = document.getElementById('checklist-cron-cmd');
+    if (!codeEl) return;
+    var text = codeEl.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        btn.textContent = 'Copied!';
+        setTimeout(function() { btn.textContent = 'Copy'; }, 1800);
+      });
+    }
+  }
+</script>
